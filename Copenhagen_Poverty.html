@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>The Invisible Fringes: Redefining Poverty in Copenhagen</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Palette & Surface Hierarchy */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --tag-slate-bg: #e3ecee;
+      --tag-pine-bg: #e1ede7;
+      --tag-brick-bg: #f6e3e0;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data Series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.8vw, 4.15rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Wrapper — MUST NOT use overflow: hidden or transform so sticky works */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Dossier Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 62ch;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Section Spacing */
+    .dossier-section {
+      padding: var(--space-2xl) 0;
+      border-top: var(--card-border);
+    }
+    .hero-section {
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+
+    /* Quick Jump Nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      color: var(--secondary);
+    }
+    .chapter-link .idx-num {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Figure Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-value.accent-slate { color: var(--secondary); }
+    .kpi-value.accent-brick { color: var(--data-4); }
+    .kpi-value.accent-pine { color: var(--data-3); }
+    .kpi-note {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Thesis Aside Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      margin-top: var(--space-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* ══ PIN CORE (Verbatim Scrollytelling Mechanics) ═══════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 26vh;
+    }
+    .step {
+      min-height: 68vh;
+      display: grid;
+      align-content: center;
+    }
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 410px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--background);
+        padding: var(--space-sm) 0;
+        border-bottom: var(--card-border);
+      }
+      .steps { padding: 6vh 0 12vh; }
+      .step { min-height: 52vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* ══ end PIN CORE ══════════════════════════════════════════════════════ */
+
+    /* Scrollytelling Visual Card & Step Cards */
+    .graphic-shell {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .graphic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .graphic-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .graphic-stage-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .svg-frame {
+      width: 100%;
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .svg-frame svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .svg-layer {
+      opacity: 0.14;
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .svg-layer.is-highlighted {
+      opacity: 1;
+    }
+    .svg-layer.is-dimmed {
+      opacity: 0.22;
+    }
+    .graphic-readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .readout-cell {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .readout-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .readout-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.52;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-left-color: var(--primary-container);
+    }
+    .step-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: var(--space-sm);
+    }
+    .step-card p {
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+    .step-evidence {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn[aria-pressed="true"], .btn.is-selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--tag-slate-bg);
+      color: var(--secondary);
+    }
+    .tag-pine {
+      background: var(--tag-pine-bg);
+      color: var(--data-3);
+    }
+    .tag-brick {
+      background: var(--tag-brick-bg);
+      color: var(--data-4);
+    }
+
+    /* Section 02: Interactive Contrast */
+    .contrast-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .contrast-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: 3px solid var(--data-2);
+    }
+    .contrast-panel.shelter-panel {
+      border-top-color: var(--secondary);
+    }
+    .contrast-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .contrast-head h3 {
+      font-size: 1.4rem;
+    }
+    .contrast-metric-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .contrast-mini {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .contrast-mini .lbl {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .contrast-mini .val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+    .contrast-body {
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+    .contrast-insight {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Section 03: Six Voices */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .voice-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .voice-card.is-hidden {
+      display: none;
+    }
+    .voice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .voice-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .voice-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .voice-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .voice-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.06rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary-container);
+      margin: 0;
+    }
+    .voice-details {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .voice-details.is-open {
+      display: block;
+    }
+    .voice-toggle {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    /* Section 04: Thematic Analysis & Data */
+    .thematic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      height: 320px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .barriers-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: 0.92rem;
+    }
+    .barriers-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--section-rule);
+    }
+    .barriers-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .barriers-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Pant Economics Interactive Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select, .field-textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .field-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .pant-output-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Section 04B: Grassroots & Grace Hostel */
+    .pathway-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .pathway-node {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--data-3);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .pathway-node.is-final {
+      background: var(--tag-pine-bg);
+      border-color: var(--data-3);
+    }
+
+    /* Section 05: 2-Day Field Trip Strategic Action Plan */
+    .plan-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--data-3);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .task-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .task-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .task-item.is-done {
+      background: var(--surface-container);
+    }
+    .task-check {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--data-3);
+      cursor: pointer;
+    }
+    .task-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .task-item.is-done .task-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .task-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .notes-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-top: var(--space-lg);
+    }
+    .field-status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      margin-top: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .contrast-grid,
+      .thematic-layout,
+      .notes-form-grid,
+      .graphic-readout {
+        grid-template-columns: 1fr;
+      }
+      .task-item {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .task-item .tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ══ MASTHEAD & OPENING THESIS ═══════════════════════════════════════ -->
+    <header class="hero-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Field Dossier</span>
+          <span class="dossier-meta">Copenhagen Field Investigation · 55.6761° N, 12.5683° E</span>
+        </div>
+        <span class="dossier-meta">Edition: EN-GB · Field Notes Synthesis</span>
+      </div>
+
+      <h1 class="title">The Invisible Fringes: Redefining Poverty in Copenhagen</h1>
+      <p class="standfirst">
+        In one of Europe's wealthiest welfare states, poverty is rarely just an empty wallet. Field interviews across Copenhagen reveal a deeper structural fracture: a poverty of connection, housing accessibility, and social inclusion.
+      </p>
+
+      <div class="aside-box">
+        <div class="aside-title">Central Investigation Thesis</div>
+        <p>
+          Denmark's social safety net masks an emerging shift from relative poverty to absolute material deprivation, where vulnerable residents cannot afford medicine or healthy food, compounded by social stigma, administrative lockouts, and acute isolation.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="figure-card kpi-card">
+          <div class="kpi-label">
+            <span>01 · Health Inequality</span>
+            <span class="tag tag-brick">Human Library</span>
+          </div>
+          <div class="kpi-value accent-brick">12 Years</div>
+          <div class="kpi-note">Shorter life expectancy for single men in public housing compared with private-housing peers.</div>
+        </article>
+
+        <article class="figure-card kpi-card">
+          <div class="kpi-label">
+            <span>02 · Exit Pathway</span>
+            <span class="tag tag-pine">Grace Hostel</span>
+          </div>
+          <div class="kpi-value accent-pine">60%</div>
+          <div class="kpi-note">Success rate helping work-ready residents exit homelessness after a 2-month dorm stay and bank/job setup.</div>
+        </article>
+
+        <article class="figure-card kpi-card">
+          <div class="kpi-label">
+            <span>03 · Legal Criminalisation</span>
+            <span class="tag">Danish Law</span>
+          </div>
+          <div class="kpi-value">2017</div>
+          <div class="kpi-note">Year street begging was outlawed (fines or prison), alongside bans on sleeping outside in groups or tents.</div>
+        </article>
+
+        <article class="figure-card kpi-card">
+          <div class="kpi-label">
+            <span>04 · Survival Economics</span>
+            <span class="tag tag-slate">Pant Strategy</span>
+          </div>
+          <div class="kpi-value accent-slate">€200–€350</div>
+          <div class="kpi-note">Festival ticket cost paid by collectors solely to enter grounds and harvest deposit bottles.</div>
+        </article>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Dossier sections">
+        <a class="chapter-link" href="#sec-scrolly"><span class="idx-num">01</span> Exclusion Ring</a>
+        <a class="chapter-link" href="#sec-contrast"><span class="idx-num">02</span> Food Hall vs. Shelter</a>
+        <a class="chapter-link" href="#sec-voices"><span class="idx-num">03</span> Six Field Voices</a>
+        <a class="chapter-link" href="#sec-thematic"><span class="idx-num">04</span> Structural Walls</a>
+        <a class="chapter-link" href="#sec-grassroots"><span class="idx-num">05</span> Grassroots Bridges</a>
+      </nav>
+    </header>
+
+    <!-- ══ SECTION 01: STICKY SCROLLYTELLING ═══════════════════════════════ -->
+    <section class="dossier-section" id="sec-scrolly">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Spatial &amp; Structural Model</span>
+          <span class="dossier-meta">Scroll through six field stages to map Copenhagen's invisible fringes</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">How a wealthy city draws an invisible border around its margins</h2>
+      <p>
+        Walk through central Copenhagen and poverty appears absent. Yet beneath the surface of universal welfare, five interlocking mechanisms separate an inner sphere of belonging from an outer ring of precarity.
+      </p>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="figure-card graphic-shell" id="scrolly-card">
+            <div class="graphic-head">
+              <div class="graphic-title">Copenhagen's Exclusion Ring</div>
+              <div class="graphic-stage-tag" id="graphic-stage-tag">Stage 01 / 06</div>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="exclusion-svg" viewBox="0 0 520 360" role="img" aria-label="Interactive structural diagram of inclusion and exclusion in Copenhagen" xmlns="http://www.w3.org/2000/svg">
+                <!-- Base backdrop ring -->
+                <rect x="8" y="8" width="504" height="344" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+
+                <!-- Outer Fringe Ring: Migrant & Exploitation Zone -->
+                <g id="layer-migrants" class="svg-layer">
+                  <circle cx="260" cy="180" r="152" fill="var(--tag-brick-bg)" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="5 4" />
+                  <text x="260" y="44" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--data-4)">OUTER MARGIN · MIGRANT LABOUR &amp; EXPLOITATION</text>
+                  <text x="86" y="128" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--data-4)">Horticulture</text>
+                  <text x="434" y="128" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--data-4)">Hotels &amp; Haulage</text>
+                  <text x="430" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--data-4)">Romani Confiscation</text>
+                </g>
+
+                <!-- Pant Survival Loop -->
+                <g id="layer-pant" class="svg-layer">
+                  <circle cx="260" cy="180" r="126" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="10 5" />
+                  <rect x="172" y="290" width="176" height="22" rx="4" fill="var(--tag-warm-bg)" stroke="var(--data-2)" stroke-width="1" />
+                  <text x="260" y="305" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="600" fill="var(--tertiary)">PANT BOTTLE LOOP (€200–€350 FESTIVALS)</text>
+                </g>
+
+                <!-- Legal & Bank Walls -->
+                <g id="layer-walls" class="svg-layer">
+                  <circle cx="260" cy="180" r="102" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5" />
+                  <rect x="44" y="166" width="128" height="26" rx="3" fill="var(--primary)" />
+                  <text x="108" y="183" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="600" fill="var(--on-primary)">2017 BEGGING BAN</text>
+                  <rect x="348" y="166" width="128" height="26" rx="3" fill="var(--primary)" />
+                  <text x="412" y="183" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="600" fill="var(--on-primary)">NO BANK / NO CPR</text>
+                </g>
+
+                <!-- Housing Divide Ring -->
+                <g id="layer-housing" class="svg-layer">
+                  <circle cx="260" cy="180" r="78" fill="var(--tag-slate-bg)" stroke="var(--data-1)" stroke-width="2" />
+                  <text x="260" y="118" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="600" fill="var(--secondary)">HOUSING SEGREGATION &amp; SPECULATION</text>
+                  <text x="260" y="250" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="600" fill="var(--data-4)">−12 YRS LIFE EXPECTANCY (PUBLIC HOUSING)</text>
+                </g>
+
+                <!-- Inner Core: Affluence & Taboo -->
+                <g id="layer-core" class="svg-layer">
+                  <circle cx="260" cy="180" r="48" fill="var(--surface-container-low)" stroke="var(--primary-container)" stroke-width="3" />
+                  <text x="260" y="174" text-anchor="middle" font-family="var(--font-headline)" font-size="12" font-weight="600" fill="var(--on-surface)">Visible Welfare</text>
+                  <text x="260" y="191" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">FOOD HALLS · SOCIAL STATUS</text>
+                </g>
+
+                <!-- Grassroots Bridges (Piercing the Wall) -->
+                <g id="layer-bridges" class="svg-layer">
+                  <path d="M 102 68 L 224 148" stroke="var(--data-3)" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M 418 292 L 296 212" stroke="var(--data-3)" stroke-width="3.5" stroke-linecap="round" />
+                  <rect x="26" y="48" width="154" height="24" rx="4" fill="var(--tag-pine-bg)" stroke="var(--data-3)" stroke-width="1.5" />
+                  <text x="103" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="600" fill="var(--data-3)">HUGS &amp; FOOD · RELATION WORK</text>
+                  <rect x="336" y="286" width="158" height="24" rx="4" fill="var(--tag-pine-bg)" stroke="var(--data-3)" stroke-width="1.5" />
+                  <text x="415" y="302" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="600" fill="var(--data-3)">GRACE HOSTEL · 60% EXIT RATE</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="graphic-readout">
+              <div class="readout-cell">
+                <div class="readout-label">Active Mechanism</div>
+                <div class="readout-val" id="readout-mechanism">The Welfare Taboo</div>
+              </div>
+              <div class="readout-cell">
+                <div class="readout-label">Primary Exclusion Vector</div>
+                <div class="readout-val" id="readout-vector">Social Stigma &amp; Deprivation</div>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 02: INTERACTIVE CONTRAST ════════════════════════════════ -->
+    <section class="dossier-section reveal-section" id="sec-contrast">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Spatial Contrast</span>
+          <span class="dossier-meta">Copenhagen Food Hall vs. Hugs &amp; Food Eatery</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Two dining rooms in one city: abundance behind glass, trust at a shelter door</h2>
+      <p>
+        Comparing the affluent Copenhagen Food Hall with the Hugs &amp; Food shelter reveals how poverty in Denmark is experienced as spatial and relational exclusion, who is welcomed to linger, and who must prove they belong.
+      </p>
+
+      <div class="contrast-controls">
+        <div class="btn-row" role="group" aria-label="Contrast dimension selector">
+          <button type="button" class="btn is-selected" data-contrast-dim="space" aria-pressed="true" onclick="setContrastDimension('space')">Space &amp; Atmosphere</button>
+          <button type="button" class="btn" data-contrast-dim="access" aria-pressed="false" onclick="setContrastDimension('access')">Access &amp; Economy</button>
+          <button type="button" class="btn" data-contrast-dim="connection" aria-pressed="false" onclick="setContrastDimension('connection')">Social Connection</button>
+          <button type="button" class="btn" data-contrast-dim="legal" aria-pressed="false" onclick="setContrastDimension('legal')">Legal &amp; Civic Standing</button>
+        </div>
+        <span class="dossier-meta" id="contrast-active-label">Viewing: Space &amp; Atmosphere</span>
+      </div>
+
+      <div class="contrast-grid">
+        <article class="figure-card contrast-panel">
+          <div class="contrast-head">
+            <div>
+              <span class="tag">Affluent Core</span>
+              <h3>Copenhagen Food Hall</h3>
+            </div>
+            <span class="dossier-meta">Market Showcase</span>
+          </div>
+          <div class="contrast-metric-row">
+            <div class="contrast-mini">
+              <div class="lbl">Primary Currency</div>
+              <div class="val" id="hall-metric-1">Card &amp; Disposable Income</div>
+            </div>
+            <div class="contrast-mini">
+              <div class="lbl">Social Signal</div>
+              <div class="val" id="hall-metric-2">Visible Prosperity</div>
+            </div>
+          </div>
+          <p class="contrast-body" id="hall-body">
+            Bright architectural stalls celebrate artisan gastronomy, seasonal produce, and curated lifestyle consumption. Wealth and leisure are openly displayed as everyday civic norms, reinforcing an image of universal Danish abundance.
+          </p>
+        </article>
+
+        <article class="figure-card contrast-panel shelter-panel">
+          <div class="contrast-head">
+            <div>
+              <span class="tag tag-slate">Frontline Fringe</span>
+              <h3>Hugs &amp; Food Eatery</h3>
+            </div>
+            <span class="dossier-meta">10:00–15:00 · Marie</span>
+          </div>
+          <div class="contrast-metric-row">
+            <div class="contrast-mini">
+              <div class="lbl">Core Provision</div>
+              <div class="val" id="shelter-metric-1">Free Meals · Lockers · Laundry</div>
+            </div>
+            <div class="contrast-mini">
+              <div class="lbl">Operating Method</div>
+              <div class="val" id="shelter-metric-2">Relation Work &amp; Peer Staff</div>
+            </div>
+          </div>
+          <p class="contrast-body" id="shelter-body">
+            Serving homeless adults aged 30–60—predominantly European migrants alongside a recent surge of young Spaniards fleeing housing crises—two social workers and volunteers offer free hot meals (with partner Junk Food), showers, yoga, and massage.
+          </p>
+        </article>
+      </div>
+
+      <div class="contrast-insight" id="contrast-insight">
+        <strong>Field Synthesis:</strong> While the Food Hall sells culinary belonging to those with disposable income and bank cards, Hugs &amp; Food bridges material lack and emotional isolation—employing homeless individuals to support peers and accompanying guests to hospitals, jails, and municipal offices.
+      </div>
+    </section>
+
+    <!-- ══ SECTION 03: SIX KEY INTERVIEWEE VOICES ══════════════════════════ -->
+    <section class="dossier-section reveal-section" id="sec-voices">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Primary Testimony</span>
+          <span class="dossier-meta">Six Voices from the Copenhagen Field Investigation</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Listening past the welfare myth: six interviewees on isolation, bias, and recovery</h2>
+      <p>
+        Filter by analytical theme or expand any field card to inspect how each witness illuminates Denmark's hidden poverty of connection, housing, and inclusion.
+      </p>
+
+      <div class="btn-row" role="group" aria-label="Filter interviewee voices">
+        <button type="button" class="btn is-selected" data-voice-filter="all" aria-pressed="true" onclick="filterVoices('all')">All Voices (6)</button>
+        <button type="button" class="btn" data-voice-filter="connection" aria-pressed="false" onclick="filterVoices('connection')">Loneliness &amp; Inclusion</button>
+        <button type="button" class="btn" data-voice-filter="systemic" aria-pressed="false" onclick="filterVoices('systemic')">Systemic &amp; Housing</button>
+        <button type="button" class="btn" data-voice-filter="frontline" aria-pressed="false" onclick="filterVoices('frontline')">Frontline &amp; Recovery</button>
+      </div>
+
+      <div class="voices-grid" id="voices-grid"></div>
+    </section>
+
+    <!-- ══ SECTION 04: THEMATIC ANALYSIS & SYSTEMIC WALLS ══════════════════ -->
+    <section class="dossier-section reveal-section" id="sec-thematic">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Structural Analysis</span>
+          <span class="dossier-meta">Taboo, Legal Barriers, Speculation &amp; Migrant Labour</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Four systemic mechanisms trapping people at the margins</h2>
+      <p>
+        Across interviews with Ronni (Human Library), Marie (Hugs &amp; Food), and Grace Hostel staff, poverty in Copenhagen emerges not as an individual moral failure, but as the product of overlapping cultural, legal, financial, and labour structures.
+      </p>
+
+      <div class="thematic-layout">
+        <!-- Left: Life Expectancy & Deprivation Chart -->
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="tag tag-brick">Health &amp; Housing Gap</span>
+              <span class="dossier-meta">Human Library Findings</span>
+            </div>
+          </div>
+          <h3>The 12-Year Life Expectancy Divide</h3>
+          <p class="kpi-note">
+            Ronni highlights a stark shift from historical relative poverty to modern absolute material deprivation—where vulnerable residents skip medicine and nutritious food, and single men in public housing live 12 years less than peers in private housing.
+          </p>
+          <div class="chart-box">
+            <canvas id="healthGapChart" aria-label="Bar chart illustrating the 12-year life expectancy gap between single men in public housing and private housing"></canvas>
+          </div>
+          <p class="kpi-note" style="margin-top: var(--space-sm);">
+            Source: Field interview with Ronni (Human Library), Copenhagen investigation notes. Baseline indexed to relative difference (−12 years in public housing vs. private housing reference).
+          </p>
+        </article>
+
+        <!-- Right: Legal & Administrative Walls Table -->
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="tag">Criminalisation &amp; Lockout</span>
+              <span class="dossier-meta">Legal &amp; Banking Matrix</span>
+            </div>
+          </div>
+          <h3>Legal &amp; Administrative Barriers</h3>
+          <table class="barriers-table">
+            <thead>
+              <tr>
+                <th>Barrier</th>
+                <th>Impact on Street Survival</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2017 Begging Ban</strong></td>
+                <td>Street begging outlawed—punishable by fines or prison—forcing vulnerable people out of sight.</td>
+              </tr>
+              <tr>
+                <td><strong>Sleeping Prohibitions</strong></td>
+                <td>Sleeping outdoors in groups or tents is illegal, breaking up mutual safety networks at night.</td>
+              </tr>
+              <tr>
+                <td><strong>Bank &amp; CPR Refusals</strong></td>
+                <td>Banks refuse accounts to homeless people over lack of trust; missing CPR numbers block formal work and housing.</td>
+              </tr>
+              <tr>
+                <td><strong>Harassment &amp; Confiscation</strong></td>
+                <td>Marginalised groups such as Romani people report authority harassment and confiscation of cash and belongings.</td>
+              </tr>
+              <tr>
+                <td><strong>Permitted Alternatives</strong></td>
+                <td>Selling homeless magazines or trading at the municipal-permitted bridge market legalised with Hugs &amp; Food.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <!-- Interactive Pant Bottle Survival Estimator -->
+      <article class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag tag-slate">Informal Economy Model</span>
+            <span class="dossier-meta">Grace Hostel (Blue Cross) Field Evidence</span>
+          </div>
+        </div>
+        <h3>The Economics of <em>Pant</em> (Deposit Bottle) Survival</h3>
+        <p>
+          Excluded from formal banking and street begging, many homeless migrants survive by collecting returnable bottles (<em>pant</em>). Grace Hostel notes that some collectors spend €200–€350 on festival tickets solely to collect deposit bottles inside. Adjust the parameters below to explore the physical labour required just to recover the ticket outlay.
+        </p>
+
+        <div class="calc-grid">
+          <div class="field-group">
+            <label class="field-label" for="festival-cost-range">Festival Ticket Outlay (€)</label>
+            <input type="range" id="festival-cost-range" class="range-input" min="200" max="350" step="10" value="270" oninput="syncPantFromRange(this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="festival-cost-num">Exact Ticket Price (€200–€350)</label>
+            <input type="number" id="festival-cost-num" class="field-input" min="200" max="350" step="10" value="270" oninput="syncPantFromNumber(this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pant-tier-select">Average Deposit Value per Container</label>
+            <select id="pant-tier-select" class="field-select" onchange="updatePantCalculator()">
+              <option value="1.0">Pant A · 1.00 DKK (~€0.13) — Standard Cans &amp; Small Bottles</option>
+              <option value="1.5" selected>Pant B · 1.50 DKK (~€0.20) — Mixed Festival Containers</option>
+              <option value="3.0">Pant C · 3.00 DKK (~€0.40) — Large Plastic &amp; Glass Bottles</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pant-output-row">
+          <div class="contrast-mini">
+            <div class="lbl">Ticket Cost in DKK (approx. 7.45 rate)</div>
+            <div class="val" id="pant-out-dkk">2,012 DKK</div>
+          </div>
+          <div class="contrast-mini">
+            <div class="lbl">Containers Needed to Break Even</div>
+            <div class="val" id="pant-out-bottles">1,341 bottles</div>
+          </div>
+          <div class="contrast-mini">
+            <div class="lbl">Approx. Weight / Carrying Load (25g avg.)</div>
+            <div class="val" id="pant-out-weight">33.5 kg</div>
+          </div>
+          <div class="contrast-mini">
+            <div class="lbl">Net Income Before Break-Even</div>
+            <div class="val" id="pant-out-note">0 DKK profit until threshold</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Housing Speculation & Horticulture / Migrant Labour Exploitation -->
+      <div class="contrast-grid" style="margin-top: var(--space-lg);">
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="tag tag-brick">Housing Crisis</span>
+              <span class="dossier-meta">Copenhagen Real Estate</span>
+            </div>
+          </div>
+          <h3>Housing Speculation &amp; Spatial Segregation</h3>
+          <p>
+            Real estate speculation in Copenhagen has enriched property owners whilst pricing ordinary citizens and newcomers completely out of the market. Even Danish pensioners without strong family networks struggle to stay afloat on public pensions.
+          </p>
+          <p>
+            Meanwhile, new arrivals—including young Spaniards driven north by housing crises—encounter rigid segregation between affluent neighbourhoods and concentrated public housing estates, turning shelter from a human right into a market privilege.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="tag tag-brick">"Modern Slavery"</span>
+              <span class="dossier-meta">Labour Exploitation</span>
+            </div>
+          </div>
+          <h3>Exploitation in Horticulture &amp; Service Sectors</h3>
+          <p>
+            Ronni describes conditions among third-world and vulnerable migrant workers as a form of "modern slavery": systematic underpayment and lack of labour protection across <strong>horticulture</strong>, <strong>hotels</strong>, <strong>construction</strong>, and <strong>truck driving</strong>.
+          </p>
+          <p>
+            Arriving on temporary permits (such as EU nationals from Romania and Poland, or West African workers entering via Spanish permits), workers whose promised jobs fall through—as in Pawel's case—face immediate street precarity without banking or CPR safety nets.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 05: GRASSROOTS INTERVENTIONS ══════════════════════════════ -->
+    <section class="dossier-section reveal-section" id="sec-grassroots">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Grassroots Interventions</span>
+          <span class="dossier-meta">Relation Work &amp; Grace Hostel's 60% Exit Model</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Restoring dignity first: how grassroots solidarity breaks structural traps</h2>
+      <p>
+        Where formal municipal systems demand paperwork, trust, and sobriety before offering help, grassroots initiatives invert the sequence—meeting human beings with warmth, practical infrastructure, and peer solidarity.
+      </p>
+
+      <div class="pathway-steps">
+        <article class="pathway-node">
+          <span class="tag tag-pine">Step 01 · Contact</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.2rem;">Hugs &amp; Food Relation Work</h3>
+          <p class="kpi-note" style="margin-top: var(--space-xs);">
+            Free food (10:00–15:00), lockers, showers, and laundry remove immediate survival stress. Employing homeless peers builds trust with deeply guarded individuals.
+          </p>
+        </article>
+
+        <article class="pathway-node">
+          <span class="tag tag-pine">Step 02 · Stabilisation</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.2rem;">Day Care &amp; Legal Advocacy</h3>
+          <p class="kpi-note" style="margin-top: var(--space-xs);">
+            Grace Night Shelter (Mon–Fri, 08:00–12:00) complements Hugs &amp; Food's hospital/jail/municipality visits and permitted bridge street market.
+          </p>
+        </article>
+
+        <article class="pathway-node">
+          <span class="tag tag-pine">Step 03 · Hostel Dorms</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.2rem;">Grace Hostel 2-Month Stay</h3>
+          <p class="kpi-note" style="margin-top: var(--space-xs);">
+            Shared 4-person dormitories for work-ready adults (without active addiction or severe psychiatric crisis), focused on bank account setup and job placement.
+          </p>
+        </article>
+
+        <article class="pathway-node is-final">
+          <span class="tag tag-pine">Outcome · Verified</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.55rem;">60% Exit Success Rate</h3>
+          <p class="kpi-note" style="margin-top: var(--space-xs); color: var(--on-surface);">
+            Six in ten Grace Hostel residents exit homelessness—demonstrating that administrative barriers, not lack of motivation, keep people on the streets.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 06: 2-DAY COPENHAGEN FIELD TRIP ACTION PLAN ═══════════════ -->
+    <!-- <section class="dossier-section reveal-section" id="sec-action">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Strategic Action Plan</span>
+          <span class="dossier-meta">Interactive 2-Day Copenhagen Field Trip Protocol</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">From inquiry to field evidence: 2-day Copenhagen investigation plan</h2>
+      <p>
+        Use this interactive framework to coordinate site visits, interview questions, and field observations during the upcoming 2-day Copenhagen trip. Progress and field notes save automatically in your workspace.
+      </p>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="plan-header-bar">
+          <div class="btn-row" role="group" aria-label="Select field trip day">
+            <button type="button" class="btn is-selected" data-day-tab="day1" aria-pressed="true" onclick="switchPlanDay('day1')">Day 1 · Contrast &amp; Street Borders</button>
+            <button type="button" class="btn" data-day-tab="day2" aria-pressed="false" onclick="switchPlanDay('day2')">Day 2 · Exit Models &amp; Inclusion</button>
+            <button type="button" class="btn" data-day-tab="all" aria-pressed="false" onclick="switchPlanDay('all')">Full 2-Day Schedule</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="exportFieldPlan()">
+              <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Export Plan (.txt)
+            </button>
+            <button type="button" class="btn" id="reset-plan-btn" onclick="resetFieldPlan(this)">Reset Progress</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-label">
+            <span>Fieldwork Readiness</span>
+            <span id="plan-progress-label">0 / 8 Protocols Completed</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="plan-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="task-list" id="plan-task-list"></div>-->
+
+        <!-- Custom Field Hypothesis / Note Logger 
+         <div class="notes-form-grid">
+          <div class="field-group">
+            <label class="field-label" for="field-note-input">Log Pre-Trip Question or Field Observation Note</label>
+            <textarea id="field-note-input" class="field-textarea" placeholder="e.g., Ask Marie how the bridge street market permit was negotiated with Copenhagen Municipality…"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveFieldNote()">Save Field Note</button>
+        </div>
+        <div class="field-status-msg" id="field-status-msg" role="status" aria-live="polite"></div>
+
+        <div id="saved-notes-container" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>  -->
+
+    <footer class="dossier-footer">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sources &amp; Methodology</span>
+          <span class="dossier-meta">Copenhagen Field Investigation Dossier</span>
+        </div>
+      </div>
+      <p>
+        Grounded in field interview notes from Copenhagen: Marie (Hugs &amp; Food Eatery), Crystal (Grace Kbh), Pawel (lived experience and volunteer narrative), Ronni (Human Library), and qualitative testimony from a Danish-Japanese resident, and a Danish-Somali resident. <br/> >> Conducted by The Desi Girls (Egle, Saloni, and Ilaria). 
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ═══ DATA: SCROLLYTELLING STEPS ════════════════════════════════════════════
+    const STEPS = [
+      {
+        stage: `Stage 01 / 06 · The Welfare Paradox`,
+        title: `Beyond income: a taboo wrapped in visible prosperity`,
+        body: `In Copenhagen, wealth and holiday togetherness are openly celebrated on social media and in thriving food halls, making financial struggle deeply stigmatised. Yet interviewees describe a quiet shift from historical relative poverty to absolute material deprivation—where vulnerable residents cannot afford basic medicine or nutritious food.`,
+        evidence: `Source: Ronni (Human Library) & Social Worker field interviews`,
+        mechanism: `The Welfare Taboo`,
+        vector: `Stigma & Material Deprivation`,
+        activeLayers: [`layer-core`]
+      },
+      {
+        stage: `Stage 02 / 06 · Housing & Health Divide`,
+        title: `Real estate speculation and a 12-year life expectancy gap`,
+        body: `Aggressive property speculation has priced ordinary citizens out of central Copenhagen while concentrating disadvantage in segregated public estates. According to Human Library findings, single men living in public housing die an average of 12 years younger than peers in private housing.`,
+        evidence: `Source: Ronni (Human Library) & 2nd-gen Somali resident testimony`,
+        mechanism: `Spatial Segregation`,
+        vector: `−12 Years Life Expectancy`,
+        activeLayers: [`layer-core`, `layer-housing`]
+      },
+      {
+        stage: `Stage 03 / 06 · Legal & Financial Walls`,
+        title: `Outlawed on the street, locked out of the bank`,
+        body: `Since 2017, street begging has been criminalised with fines or imprisonment, and sleeping outside in tents or groups is forbidden. At the same time, banks refuse accounts to homeless individuals due to a lack of trust and CPR documentation—trapping people outside the formal economy.`,
+        evidence: `Source: Marie (Hugs & Food) & Grace Hostel (Blue Cross)`,
+        mechanism: `Administrative Lockout`,
+        vector: `2017 Ban + Bank Refusals`,
+        activeLayers: [`layer-housing`, `layer-walls`]
+      },
+      {
+        stage: `Stage 04 / 06 · Informal Survival`,
+        title: `Buying €350 festival tickets just to collect deposit bottles`,
+        body: `With begging illegal and formal jobs blocked without a bank account, survival narrows to collecting deposit bottles (pant). Grace Hostel staff report individuals spending €200 to €350 on festival entry tickets solely for the right to harvest bottles inside the grounds.`,
+        evidence: `Source: Grace Hostel & Night Shelter field notes`,
+        mechanism: `Pant Survival Loop`,
+        vector: `€200–€350 Entry Threshold`,
+        activeLayers: [`layer-walls`, `layer-pant`]
+      },
+      {
+        stage: `Stage 05 / 06 · Migrant Labour & Exploitation`,
+        title: `"Modern slavery" in horticulture, hotels, construction, and haulage`,
+        body: `EU migrants (from Romania, Poland, and housing-stricken Spain) and third-world workers enter precarious jobs across horticulture, hotels, construction, and truck driving. Underpaid and under-protected, a single lost contract—or authority confiscation of cash among Romani people—pushes them directly onto the street.`,
+        evidence: `Source: Ronni (Human Library), Pawel & Grace Hostel notes`,
+        mechanism: `Precarious Labour Vector`,
+        vector: `Wage Theft & Permit Loss`,
+        activeLayers: [`layer-pant`, `layer-migrants`]
+      },
+      {
+        stage: `Stage 06 / 06 · Grassroots Bridges`,
+        title: `Relation work and Grace Hostel's 60% exit pathway`,
+        body: `Frontline groups pierce these exclusion rings by restoring trust before demanding paperwork. Hugs & Food offers daily meals, showers, peer staff, and municipal accompaniment, while Grace Hostel pairs 2-month dorms with bank and job setup—achieving a 60% exit success rate.`,
+        evidence: `Source: Marie (Hugs & Food) & Grace Hostel (Blue Cross)`,
+        mechanism: `Relation Work & Dorms`,
+        vector: `60% Homelessness Exit Rate`,
+        activeLayers: [`layer-core`, `layer-bridges`]
+      }
+    ];
+
+    // ═══ DATA: INTERACTIVE CONTRAST ════════════════════════════════════════════
+    const CONTRAST_DATA = {
+      space: {
+        label: `Space & Atmosphere`,
+        hallM1: `Glass Market & Design`,
+        hallM2: `Curated Leisure`,
+        hallBody: `Bright architectural stalls celebrate artisan gastronomy, seasonal produce, and curated lifestyle consumption. Wealth and leisure are openly displayed as everyday civic norms, reinforcing an image of universal Danish abundance.`,
+        shelterM1: `10:00–15:00 Sanctuary`,
+        shelterM2: `Lockers · Showers · Laundry`,
+        shelterBody: `Serving homeless adults aged 30–60—predominantly European migrants alongside young Spaniards fleeing housing crises—two social workers and volunteers offer free hot meals (with partner Junk Food), laundry, showers, yoga, and massage.`,
+        insight: `Field Synthesis: Whereas the Food Hall showcases curated abundance for paying guests, Hugs & Food supplies the everyday domestic infrastructure—lockers, laundry, showers, and a warm chair—that homelessness strips away.`
+      },
+      access: {
+        label: `Access & Economy`,
+        hallM1: `Card & High Disposable Spend`,
+        hallM2: `Market Price Barrier`,
+        hallBody: `Transactions rely on bank cards, mobile pay, and high disposable incomes in an expensive city. Without a CPR number, bank account, or surplus earnings, entry is purely spectator-only.`,
+        shelterM1: `Free Meals & Peer Jobs`,
+        shelterM2: `Private & Minor City Grants`,
+        shelterBody: `Funded by private foundations with minor Copenhagen municipal support, Hugs & Food removes financial gates entirely—and employs homeless individuals directly to support other homeless guests.`,
+        insight: `Field Synthesis: Banks refuse accounts to unhoused people over "lack of trust." Hugs & Food reverses that logic by trusting lived experience and paying peers inside the eatery.`
+      },
+      connection: {
+        label: `Social Connection`,
+        hallM1: `Performative Sociability`,
+        hallM2: `Social Media Flaunting`,
+        hallBody: `Groups gather visibly around wine and street food, mirroring the social-media display of Danish affluence and togetherness that can intensify alienation for those outside the circle.`,
+        shelterM1: `"Relation Work" Trust`,
+        shelterM2: `Hospital & Jail Visits`,
+        shelterBody: `Using deliberate "relation work," Marie's team slowly builds trust with guarded guests—offering counselling, institutional referrals, and accompanying people to hospitals, jails, and municipal appointments.`,
+        insight: `Field Synthesis: Poverty in Copenhagen is a poverty of connection. Inside the shelter, a meal is only the entry point to long-term human accompaniment.`
+      },
+      legal: {
+        label: `Legal & Civic Standing`,
+        hallM1: `Full Consumer Citizenship`,
+        hallM2: `Protected Commercial Space`,
+        hallBody: `Patrons enjoy unquestioned right to occupy public and semi-public space, linger without suspicion, and engage freely in commerce.`,
+        shelterM1: `Bridge Market Permits`,
+        shelterM2: `Navigating the 2017 Ban`,
+        shelterBody: `Guests face the 2017 street-begging ban and bans on sleeping in tents or groups. In response, Hugs & Food successfully helped legalise a street market under a bridge by securing municipal permits.`,
+        insight: `Field Synthesis: Instead of accepting criminalisation as inevitable, Hugs & Food turns legal advocacy into tangible livelihood space under a Copenhagen bridge.`
+      }
+    };
+
+    // ═══ DATA: SIX FIELD VOICES ════════════════════════════════════════════════
+    const VOICES_DATA = [
+      {
+        id: `voice-danish-japanese`,
+        num: `01`,
+        name: `Danish-Japanese Resident`,
+        role: `Cross-Cultural Witness · Copenhagen`,
+        category: `connection`,
+        tagLabel: `Loneliness & Connection`,
+        tagClass: `tag-slate`,
+        quote: `On the surface, life looks orderly and comfortable, yet people can feel profoundly unseen—starved not of calories, but of genuine human connection.`,
+        detail: `Drawing comparisons between Danish and Japanese social norms, the observer noted how polite social distance and tightly closed friend circles make it exceptionally hard for newcomers or struggling residents to build real belonging, revealing poverty as emotional isolation.`
+      },
+      {
+        id: `voice-somali`,
+        num: `02`,
+        name: `Danish-Somali Resident`,
+        role: `Youth & Housing Perspective`,
+        category: `systemic`,
+        tagLabel: `Segregation & Racial Bias`,
+        tagClass: `tag-brick`,
+        quote: `Even when you are born and raised here, spatial segregation and quiet racial bias in housing decide which doors open—and which stay shut.`,
+        detail: `Highlights how public housing concentration, unequal neighbourhood reputations, and subtle discrimination in private rentals compound economic barriers—turning housing accessibility and social inclusion into structural hurdles for minority Danes.`
+      },
+      {
+        id: `voice-social-worker`,
+        num: `03`,
+        name: `Crystal`,
+        role: `Manager at Grace kbh`,
+        category: `connection`,
+        tagLabel: `Holiday Alienation`,
+        tagClass: `tag`,
+        quote: `When Danish holidays arrive and everyone showcases idealised family wealth, isolation sharpens—and suicide helpline calls spike visibly.`,
+        detail: `Explains how cultural expectations around holidays and visible prosperity deepen shame among those who cannot participate. Financial hardship remains a taboo subject, leaving isolated individuals reluctant to ask peers for help until crisis hits.`
+      },
+      {
+        id: `voice-pawel`,
+        num: `04`,
+        name: `Pawel`,
+        role: `Polish Migrant · Former Guest, Now Employee`,
+        category: `frontline`,
+        tagLabel: `Lived Recovery`,
+        tagClass: `tag-pine`,
+        quote: `Happiness is a decision. It took five months at Hugs & Food to stabilise, because I finally made the internal choice to recover for myself.`,
+        detail: `Came to Copenhagen in March for work that collapsed, leading to addiction, loss of documents and phone, and life on the street. Refuses to return to Poland—where homelessness is blamed as "their own fault" with minimal support—and now dedicates his time to a passionate movie for volunteers.`
+      },
+      {
+        id: `voice-marie`,
+        num: `05`,
+        name: `Marie`,
+        role: `Hugs & Food Eatery Manager`,
+        category: `frontline`,
+        tagLabel: `Shelter Operations`,
+        tagClass: `tag-pine`,
+        quote: `Our work is relation work—building trust step by step with guarded people while fighting for legal spaces like our permitted market under the bridge.`,
+        detail: `Runs daily free meals (10:00–15:00), lockers, showers, and laundry with two social workers, yoga/massage volunteers, and Junk Food partnerships. Supports 30–60-year-old EU/non-EU migrants and a growing wave of young Spaniards displaced by housing crises.`
+      },
+      {
+        id: `voice-ronni`,
+        num: `06`,
+        name: `Ronni`,
+        role: `Founder of Human Library`,
+        category: `systemic`,
+        tagLabel: `Systemic Inequality`,
+        tagClass: `tag-brick`,
+        quote: `We have shifted from relative poverty to absolute material deprivation—while single men in public housing live twelve years less than those in private homes.`,
+        detail: `Critiques Denmark's hyper-individualistic "how can I enrich myself?" market ethos, housing speculation, the taboo surrounding poverty, Romani property confiscation, and "modern slavery" wages among migrant workers in horticulture, hotels, construction, and haulage.`
+      }
+    ];
+
+    // ═══ DATA: 2-DAY FIELD TRIP PLAN ═══════════════════════════════════════════
+    const DEFAULT_TASKS = [
+      {
+        id: `d1-t1`,
+        day: `day1`,
+        title: `Conduct comparative spatial observation at Copenhagen Food Hall`,
+        desc: `Document pricing, cashless payment norms, seating design, and social signalling around visible affluence.`,
+        lens: `Spatial Contrast`
+      },
+      {
+        id: `d1-t2`,
+        day: `day1`,
+        title: `Midday visit to Hugs & Food Eatery (10:00–15:00 window)`,
+        desc: `Observe relation work, peer-staff interactions, lockers/laundry access, and talk with Marie on young Spanish and EU migrant trends.`,
+        lens: `Relation Work`
+      },
+      {
+        id: `d1-t3`,
+        day: `day1`,
+        title: `Inspect the municipal-permitted bridge street market & pant routes`,
+        desc: `Map legal alternatives to the 2017 begging ban and observe deposit-bottle collection infrastructure.`,
+        lens: `Legal Barriers`
+      },
+      {
+        id: `d1-t4`,
+        day: `day1`,
+        title: `Evening debrief on holiday alienation & poverty stigma`,
+        desc: `Synthesise notes on why financial struggle remains taboo in a high-trust welfare society.`,
+        lens: `Connection`
+      },
+      {
+        id: `d2-t1`,
+        day: `day2`,
+        title: `Morning briefing at Grace Hostel / Blue Cross (08:00–12:00)`,
+        desc: `Review the 2-month work-ready dorm model, bank account lockout solutions, and the 60% exit success rate.`,
+        lens: `Exit Pathways`
+      },
+      {
+        id: `d2-t2`,
+        day: `day2`,
+        title: `Human Library dialogue with Ronni on systemic inequality`,
+        desc: `Examine the 12-year public-housing life expectancy gap, real estate speculation, and absolute deprivation indicators.`,
+        lens: `Health & Housing`
+      },
+      {
+        id: `d2-t3`,
+        day: `day2`,
+        title: `Investigate migrant labour exploitation & housing segregation`,
+        desc: `Gather evidence on under-protected labour in horticulture, hotels, construction, and haulage alongside 2nd-gen housing bias.`,
+        lens: `Labour & Bias`
+      },
+      {
+        id: `d2-t4`,
+        day: `day2`,
+        title: `Draft synthesis framework redefining Danish poverty`,
+        desc: `Consolidate field data around the three pillars: poverty of connection, housing accessibility, and social inclusion.`,
+        lens: `Final Thesis`
+      }
+    ];
+
+    // ═══ STATE MANAGEMENT (WITH NOTEBOOK SHIM API) ═════════════════════════════
+    let appState = {
+      completedTasks: [],
+      notes: [],
+      activeDay: `day1`
+    };
+    let healthChartInstance = null;
+
+    function readCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // ═══ SCROLLYTELLING ENGINE ═════════════════════════════════════════════════
+    function initScrollytelling() {
+      const stepsEl = document.getElementById(`steps`);
+      if (!stepsEl) return;
+
+      stepsEl.innerHTML = STEPS.map((s, i) => `
+        <div class="step" data-step="${i}">
+          <div class="step-card">
+            <div class="step-index">${s.stage}</div>
+            <h3>${s.title}</h3>
+            <p>${s.body}</p>
+            <div class="step-evidence">${s.evidence}</div>
+          </div>
+        </div>
+      `).join(``);
+
+      renderGraphic(0);
+
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      function activate(i) {
+        nodes.forEach((n) => n.classList.remove(`is-active`));
+        if (nodes[i]) nodes[i].classList.add(`is-active`);
+        renderGraphic(i);
+      }
+
+      if (window.scrollama) {
+        const sc = scrollama();
+        sc.setup({ step: `.scrolly .step`, offset: 0.55 })
+          .onStepEnter(({ index }) => activate(index));
+        window.addEventListener(`resize`, sc.resize);
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) activate(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: `-45% 0px -45% 0px`, threshold: 0 });
+        nodes.forEach((n) => io.observe(n));
+      }
+    }
+
+    function renderGraphic(i) {
+      const step = STEPS[i];
+      if (!step) return;
+
+      const stageEl = document.getElementById(`graphic-stage-tag`);
+      const mechEl = document.getElementById(`readout-mechanism`);
+      const vecEl = document.getElementById(`readout-vector`);
+      if (stageEl) stageEl.textContent = `Stage 0${i + 1} / 0${STEPS.length}`;
+      if (mechEl) mechEl.textContent = step.mechanism;
+      if (vecEl) vecEl.textContent = step.vector;
+
+      const allLayers = [
+        `layer-core`,
+        `layer-housing`,
+        `layer-walls`,
+        `layer-pant`,
+        `layer-migrants`,
+        `layer-bridges`
+      ];
+
+      allLayers.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(`is-highlighted`, `is-dimmed`);
+        if (step.activeLayers.includes(id)) {
+          el.classList.add(`is-highlighted`);
+        } else {
+          el.classList.add(`is-dimmed`);
+        }
+      });
+    }
+
+    // ═══ SECTION 02: INTERACTIVE CONTRAST ══════════════════════════════════════
+    function setContrastDimension(dimKey) {
+      const data = CONTRAST_DATA[dimKey];
+      if (!data) return;
+
+      document.querySelectorAll(`[data-contrast-dim]`).forEach((btn) => {
+        const active = btn.dataset.contrastDim === dimKey;
+        btn.classList.toggle(`is-selected`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const activeLbl = document.getElementById(`contrast-active-label`);
+      const h1 = document.getElementById(`hall-metric-1`);
+      const h2 = document.getElementById(`hall-metric-2`);
+      const hb = document.getElementById(`hall-body`);
+      const s1 = document.getElementById(`shelter-metric-1`);
+      const s2 = document.getElementById(`shelter-metric-2`);
+      const sb = document.getElementById(`shelter-body`);
+      const ins = document.getElementById(`contrast-insight`);
+
+      if (activeLbl) activeLbl.textContent = `Viewing: ${data.label}`;
+      if (h1) h1.textContent = data.hallM1;
+      if (h2) h2.textContent = data.hallM2;
+      if (hb) hb.textContent = data.hallBody;
+      if (s1) s1.textContent = data.shelterM1;
+      if (s2) s2.textContent = data.shelterM2;
+      if (sb) sb.textContent = data.shelterBody;
+      if (ins) ins.innerHTML = `<strong>${data.insight.split(`:`)[0]}:</strong>${data.insight.slice(data.insight.indexOf(`:`) + 1)}`;
+    }
+
+    // ═══ SECTION 03: SIX FIELD VOICES ══════════════════════════════════════════
+    function buildVoicesGrid() {
+      const grid = document.getElementById(`voices-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = VOICES_DATA.map((v) => `
+        <article class="figure-card voice-card" data-category="${v.category}">
+          <div>
+            <div class="voice-top">
+              <div>
+                <span class="voice-num">Voice ${v.num}</span>
+                <h3 class="voice-name">${v.name}</h3>
+                <div class="voice-role">${v.role}</div>
+              </div>
+              <span class="tag ${v.tagClass}">${v.tagLabel}</span>
+            </div>
+            <blockquote class="voice-quote" style="margin-top: var(--space-md);">
+              “${v.quote}”
+            </blockquote>
+          </div>
+
+          <div>
+            <div class="voice-details" id="detail-${v.id}">
+              ${v.detail}
+            </div>
+            
+          </div>
+        </article>
+      `).join(``);
+    }
+
+    function filterVoices(cat) {
+      document.querySelectorAll(`[data-voice-filter]`).forEach((btn) => {
+        const active = btn.dataset.voiceFilter === cat;
+        btn.classList.toggle(`is-selected`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      document.querySelectorAll(`.voice-card`).forEach((card) => {
+        const match = cat === `all` || card.dataset.category === cat;
+        card.classList.toggle(`is-hidden`, !match);
+      });
+    }
+
+    function toggleVoiceDetail(id, btn) {
+      const panel = document.getElementById(`detail-${id}`);
+      if (!panel || !btn) return;
+      const willOpen = !panel.classList.contains(`is-open`);
+      panel.classList.toggle(`is-open`, willOpen);
+      btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+      const labelSpan = btn.querySelector(`span`);
+      if (labelSpan) {
+        labelSpan.textContent = willOpen ? `Hide Field Note Context` : `Read Field Note Context`;
+      }
+    }
+
+    // ═══ SECTION 04: HEALTH GAP CHART & PANT CALCULATOR ════════════════════════
+    function initHealthChart() {
+      const canvas = document.getElementById(`healthGapChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = readCssVar(`--data-1`);
+      const cBrick = readCssVar(`--data-4`);
+      const cInk = readCssVar(`--on-surface`);
+      const cMuted = readCssVar(`--on-surface-variant`);
+      const cGrid = readCssVar(`--outline-variant`);
+
+      if (healthChartInstance) {
+        healthChartInstance.destroy();
+      }
+
+      healthChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Single Men · Private Housing (Ref)`, `Single Men · Public Housing`],
+          datasets: [{
+            label: `Relative Life Expectancy Index (Years vs. Private Baseline)`,
+            data: [0, -12],
+            backgroundColor: [cPrimary, cBrick],
+            borderRadius: 4,
+            barThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: `y`,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ctx.raw === 0
+                  ? `Private housing baseline (reference cohort)`
+                  : `12 years shorter life expectancy (Human Library interview)`
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: -15,
+              max: 2,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                callback: (val) => val === 0 ? `Baseline (0)` : `${val} yrs`
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    function syncPantFromRange(val) {
+      const numEl = document.getElementById(`festival-cost-num`);
+      if (numEl) numEl.value = val;
+      updatePantCalculator();
+    }
+
+    function syncPantFromNumber(val) {
+      const clamped = Math.max(200, Math.min(350, Number(val) || 200));
+      const rangeEl = document.getElementById(`festival-cost-range`);
+      if (rangeEl) rangeEl.value = clamped;
+      updatePantCalculator();
+    }
+
+    function updatePantCalculator() {
+      const numEl = document.getElementById(`festival-cost-num`);
+      const tierEl = document.getElementById(`pant-tier-select`);
+      if (!numEl || !tierEl) return;
+
+      const eur = Math.max(200, Math.min(350, Number(numEl.value) || 270));
+      const pantDkk = Number(tierEl.value) || 1.5;
+      const dkkTotal = Math.round(eur * 7.45);
+      const bottles = Math.ceil(dkkTotal / pantDkk);
+      const weightKg = ((bottles * 25) / 1000).toFixed(1);
+
+      const outDkk = document.getElementById(`pant-out-dkk`);
+      const outBottles = document.getElementById(`pant-out-bottles`);
+      const outWeight = document.getElementById(`pant-out-weight`);
+      const outNote = document.getElementById(`pant-out-note`);
+
+      if (outDkk) outDkk.textContent = `${dkkTotal.toLocaleString(`en-GB`)} DKK`;
+      if (outBottles) outBottles.textContent = `${bottles.toLocaleString(`en-GB`)} bottles`;
+      if (outWeight) outWeight.textContent = `${weightKg} kg`;
+      if (outNote) outNote.textContent = `Break-even at ${bottles.toLocaleString(`en-GB`)} units`;
+    }
+
+    // ═══ SECTION 06: 2-DAY FIELD TRIP PLAN & PERSISTENCE ═══════════════════════
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful degradation if host refuses
+        }
+      }
+    }
+
+    function switchPlanDay(dayKey) {
+      appState.activeDay = dayKey;
+      document.querySelectorAll(`[data-day-tab]`).forEach((btn) => {
+        const active = btn.dataset.dayTab === dayKey;
+        btn.classList.toggle(`is-selected`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      renderPlanTasks();
+      persistAppState();
+    }
+
+    function renderPlanTasks() {
+      const listEl = document.getElementById(`plan-task-list`);
+      const progressLbl = document.getElementById(`plan-progress-label`);
+      const progressBar = document.getElementById(`plan-progress-bar`);
+      if (!listEl) return;
+
+      const filtered = appState.activeDay === `all`
+        ? DEFAULT_TASKS
+        : DEFAULT_TASKS.filter((t) => t.day === appState.activeDay);
+
+      listEl.innerHTML = filtered.map((t) => {
+        const done = appState.completedTasks.includes(t.id);
+        const dayBadge = t.day === `day1` ? `Day 1` : `Day 2`;
+        return `
+          <div class="task-item ${done ? `is-done` : ``}">
+            <input type="checkbox" class="task-check" id="chk-${t.id}" ${done ? `checked` : ``} onchange="toggleFieldTask('${t.id}')">
+            <label for="chk-${t.id}" style="cursor:pointer;">
+              <span class="task-title">${dayBadge}: ${t.title}</span>
+              <span class="task-desc">${t.desc}</span>
+            </label>
+            <span class="tag tag-slate">${t.lens}</span>
+          </div>
+        `;
+      }).join(``);
+
+      const doneCount = appState.completedTasks.length;
+      const totalCount = DEFAULT_TASKS.length;
+      const pct = Math.round((doneCount / totalCount) * 100);
+      if (progressLbl) progressLbl.textContent = `${doneCount} / ${totalCount} Protocols Completed (${pct}%)`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+    }
+
+    function toggleFieldTask(taskId) {
+      const idx = appState.completedTasks.indexOf(taskId);
+      if (idx === -1) {
+        appState.completedTasks.push(taskId);
+      } else {
+        appState.completedTasks.splice(idx, 1);
+      }
+      renderPlanTasks();
+      persistAppState();
+    }
+
+    function renderFieldNotes() {
+      const container = document.getElementById(`saved-notes-container`);
+      if (!container) return;
+
+      if (!appState.notes.length) {
+        container.innerHTML = `
+          <div class="aside-box" style="margin-top:0;">
+            <div class="aside-title">Field Logbook (Empty)</div>
+            <p class="kpi-note">No field notes recorded yet. Add a research question or observation above before arriving in Copenhagen.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="aside-title" style="margin-bottom: var(--space-sm);">Saved Field Observations (${appState.notes.length})</div>
+        <div class="task-list" style="margin-top:0;">
+          ${appState.notes.map((n, idx) => `
+            <div class="task-item" style="grid-template-columns: minmax(0, 1fr) auto;">
+              <div>
+                <span class="dossier-meta">${n.timestamp}</span>
+                <p style="margin-top:4px; font-size:0.95rem;">${escapeHtml(n.text)}</p>
+              </div>
+              <button type="button" class="btn" onclick="deleteFieldNote(${idx})" aria-label="Delete note">Remove</button>
+            </div>
+          `).join(``)}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function saveFieldNote() {
+      const input = document.getElementById(`field-note-input`);
+      const msgEl = document.getElementById(`field-status-msg`);
+      if (!input) return;
+
+      const text = input.value.trim();
+      if (text.length < 5) {
+        if (msgEl) msgEl.textContent = `Please enter at least 5 characters for your field observation.`;
+        return;
+      }
+
+      const now = new Date();
+      const stamp = now.toLocaleDateString(`en-GB`, { day: `2-digit`, month: `short`, year: `numeric` });
+      appState.notes.unshift({ text, timestamp: stamp });
+      input.value = ``;
+      if (msgEl) msgEl.textContent = `Observation saved to your Copenhagen field logbook.`;
+
+      renderFieldNotes();
+      persistAppState();
+    }
+
+    function deleteFieldNote(idx) {
+      appState.notes.splice(idx, 1);
+      renderFieldNotes();
+      persistAppState();
+    }
+
+    function resetFieldPlan(btn) {
+      const msgEl = document.getElementById(`field-status-msg`);
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        if (msgEl) msgEl.textContent = `Click "Reset Progress" a second time to clear all checkboxes and notes.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = { completedTasks: [], notes: [], activeDay: `day1` };
+      switchPlanDay(`day1`);
+      renderFieldNotes();
+      if (msgEl) msgEl.textContent = `Field plan progress and notes cleared.`;
+      persistAppState();
+    }
+
+    function exportFieldPlan() {
+      const msgEl = document.getElementById(`field-status-msg`);
+      const lines = [
+        `THE INVISIBLE FRINGES: 2-DAY COPENHAGEN FIELD TRIP PROTOCOL`,
+        `============================================================`,
+        ``,
+        `COMPLETED CHECKLIST (${appState.completedTasks.length}/${DEFAULT_TASKS.length}):`,
+        ...DEFAULT_TASKS.map((t) => {
+          const mark = appState.completedTasks.includes(t.id) ? `[x]` : `[ ]`;
+          return `${mark} ${t.day.toUpperCase()} · ${t.title} (${t.lens})`;
+        }),
+        ``,
+        `FIELD NOTES & HYPOTHESES (${appState.notes.length}):`,
+        ...(appState.notes.length
+          ? appState.notes.map((n) => `- [${n.timestamp}] ${n.text}`)
+          : [`(No custom notes recorded yet)`])
+      ];
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `copenhagen-field-plan.txt`
+        });
+        if (msgEl) msgEl.textContent = `Field plan exported as copenhagen-field-plan.txt.`;
+      } else {
+        const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `copenhagen-field-plan.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = `Field plan downloaded as copenhagen-field-plan.txt.`;
+      }
+    }
+
+    // ═══ SECTION REVEAL OBSERVER ═══════════════════════════════════════════════
+    function initSectionReveals() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach((s) => s.classList.add(`is-visible`));
+        return;
+      }
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add(`is-visible`);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.08 });
+      sections.forEach((s) => io.observe(s));
+    }
+
+    // ═══ INITIALISATION ════════════════════════════════════════════════════════
+    async function initApp() {
+      initScrollytelling();
+      setContrastDimension(`space`);
+      buildVoicesGrid();
+      initHealthChart();
+      updatePantCalculator();
+      initSectionReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedTasks)) appState.completedTasks = saved.completedTasks;
+            if (Array.isArray(saved.notes)) appState.notes = saved.notes;
+            if (typeof saved.activeDay === `string`) appState.activeDay = saved.activeDay;
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      // Sync active day UI without overwriting loaded state
+      document.querySelectorAll(`[data-day-tab]`).forEach((btn) => {
+        const active = btn.dataset.dayTab === appState.activeDay;
+        btn.classList.toggle(`is-selected`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      renderPlanTasks();
+      renderFieldNotes();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
